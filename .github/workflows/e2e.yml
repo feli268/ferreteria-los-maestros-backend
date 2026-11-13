@@ -14,6 +14,9 @@ on:
       - 'e2e/**'
       - '.github/workflows/e2e.yml'
 
+permissions:
+  contents: write   # para publicar las evidencias en la rama "evidencias"
+
 jobs:
   evidencias:
     name: Recorrido completo con navegador
@@ -53,8 +56,14 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Versiones de las herramientas
+        run: |
+          mkdir -p evidencias
+          { java -version 2>&1; mvn -v | head -1; node -v; npm -v; } > evidencias/versiones.txt
+          cat evidencias/versiones.txt
+
       - name: Compilar el backend
-        run: mvn -B -q -DskipTests package
+        run: mvn -B -DskipTests package 2>&1 | tee evidencias/maven-package.log | tail -25
 
       - name: Levantar el backend contra MySQL
         env:
@@ -62,7 +71,6 @@ jobs:
           DB_USER: root
           DB_PASSWORD: root
         run: |
-          mkdir -p evidencias
           nohup java -jar target/ferreteria-backend-1.0.0.jar > evidencias/backend.log 2>&1 &
           echo $! > backend.pid
           for i in $(seq 1 60); do
@@ -76,8 +84,8 @@ jobs:
         env:
           VITE_API_URL: http://localhost:8080
         run: |
-          npm ci
-          npm run build
+          npm ci 2>&1 | tee ../evidencias/npm-ci.log | tail -5
+          npm run build 2>&1 | tee ../evidencias/npm-build.log
           nohup npx vite preview --port 5173 --strictPort > ../evidencias/frontend.log 2>&1 &
           for i in $(seq 1 30); do
             if curl -sf http://localhost:5173/ > /dev/null; then echo "Frontend listo"; exit 0; fi
@@ -108,10 +116,25 @@ jobs:
           docker exec -i "$ID" mysql -uroot -proot --default-character-set=utf8mb4 -t ferreteria < e2e/consultas.sql > evidencias/mysql.txt 2>&1 || true
           cat evidencias/mysql.txt | head -120
 
-      - name: Guardar las evidencias
+      - name: Guardar las evidencias (descarga desde Actions)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: evidencias
           path: evidencias
           retention-days: 30
+
+      # Además se publican en la rama "evidencias" (se reemplaza en cada ejecución) para poder usarlas en los documentos.
+      - name: Publicar las evidencias en la rama "evidencias"
+        if: always()
+        run: |
+          rm -f evidencias/backend.pid
+          cp -r evidencias "$RUNNER_TEMP/evidencias"
+          cd "$RUNNER_TEMP/evidencias"
+          git init -q -b evidencias
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "evidencias: ejecución ${{ github.run_id }} (frontend ${{ env.FRONT_REF }})"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -q --force origin evidencias
