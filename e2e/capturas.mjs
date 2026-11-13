@@ -269,6 +269,9 @@ console.log('\n== Administrador ==')
     await foto(page, '23-admin-producto-nuevo', true)
     await page.getByRole('button', { name: 'Crear producto' }).click()
     await ver(page, 'Producto de prueba')
+    // El producto nuevo queda al final de la lista: se busca por su código para que se vea en la captura.
+    await page.getByPlaceholder('Código, nombre o marca').fill('tst001')
+    await page.getByRole('row').nth(2).waitFor({ state: 'detached', timeout: 8000 })
     await foto(page, '24-admin-producto-creado')
   })
   await paso('Crear con un código repetido muestra el error del backend', async () => {
@@ -292,6 +295,8 @@ console.log('\n== Administrador ==')
     await foto(page, '26-admin-producto-editar', true)
     await page.getByRole('button', { name: 'Guardar cambios' }).click()
     await ver(page, '$3.490')
+    await page.getByPlaceholder('Código, nombre o marca').fill('tst001')
+    await page.getByRole('row').nth(2).waitFor({ state: 'detached', timeout: 8000 })
     await foto(page, '27-admin-producto-editado')
   })
   await paso('Un producto con ventas no se puede eliminar (409)', async () => {
@@ -306,6 +311,8 @@ console.log('\n== Administrador ==')
     await foto(page, '29-admin-eliminar-confirmacion')
     await page.getByRole('button', { name: 'Sí, eliminar' }).click()
     await page.getByText('Producto de prueba').first().waitFor({ state: 'detached', timeout: 8000 })
+    // Se busca el código eliminado para dejar a la vista que ya no existe.
+    await page.getByPlaceholder('Código, nombre o marca').fill('tst001')
     await foto(page, '30-admin-producto-eliminado')
   })
   await paso('Detalle de un producto', async () => {
