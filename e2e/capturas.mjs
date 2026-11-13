@@ -141,6 +141,9 @@ console.log('\n== Tienda (visitante sin sesión) ==')
   })
   let numeroOrden = ''
   await paso('Compra exitosa (pago aprobado)', async () => {
+    // Se recarga la página para que el aviso de errores del intento anterior no aparezca en la captura con los datos completos.
+    await page.reload()
+    await page.getByLabel(/^Nombre/).waitFor()
     await page.getByLabel(/^Nombre/).fill('Ana')
     await page.getByLabel(/^Apellidos/).fill('Pérez')
     await page.getByLabel(/^Correo/).fill('ana.perez@gmail.com')
