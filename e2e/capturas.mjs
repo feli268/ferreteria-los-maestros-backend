@@ -70,6 +70,15 @@ async function nuevaPagina() {
 
 // conAviso = true: se deja el aviso emergente (toast) a la vista porque es parte de la evidencia (p. ej. un error 409).
 const foto = async (page, nombre, completa = false, conAviso = false) => {
+  if (conAviso) {
+    // El aviso entra con una animación: se espera a que esté completo.
+    await page.locator('.toast.show').first().waitFor({ timeout: 5000 }).catch(() => {})
+    await page.waitForTimeout(800)
+  } else {
+    // Si no es evidencia, se espera a que se cierren los avisos emergentes para que no tapen la pantalla.
+    await page.locator('.toast').first().waitFor({ state: 'detached', timeout: 8000 }).catch(() => {})
+  }
+  await page.waitForTimeout(400) // termina cualquier animación (p. ej. cierre de una ventana de confirmación)
   // Vuelve al inicio de la página (y de cualquier panel con scroll propio); no cambia el contenido.
   await page
     .evaluate(() => {
@@ -79,15 +88,7 @@ const foto = async (page, nombre, completa = false, conAviso = false) => {
       })
     })
     .catch(() => {})
-  if (conAviso) {
-    // El aviso entra con una animación: se espera a que esté completo.
-    await page.locator('.toast.show').first().waitFor({ timeout: 5000 }).catch(() => {})
-    await page.waitForTimeout(700)
-  } else {
-    // Si no es evidencia, se espera a que se cierren los avisos emergentes para que no tapen la pantalla.
-    await page.locator('.toast').first().waitFor({ state: 'detached', timeout: 8000 }).catch(() => {})
-  }
-  await page.waitForTimeout(400)
+  await page.waitForTimeout(300)
   await page.screenshot({ path: path.join(SHOTS, `${nombre}.png`), fullPage: completa })
 }
 const ver = (page, texto, ms = 8000) => page.getByText(texto).first().waitFor({ timeout: ms })
@@ -561,8 +562,8 @@ console.log('\n== Swagger ==')
     await loginBloque.screenshot({ path: path.join(SHOTS, '62-swagger-login-detalle.png') })
   })
   await paso('Probar POST /auth/login desde Swagger (Try it out → Execute)', async () => {
-    await page.locator('.opblock-body textarea').first().waitFor()
     await page.getByRole('button', { name: 'Try it out' }).first().click()
+    await page.locator('.opblock-body textarea').first().waitFor()
     await page.locator('.opblock-body textarea').first().fill(JSON.stringify({ email: 'admin@duoc.cl', password: 'admin123' }, null, 2))
     await page.getByRole('button', { name: 'Execute' }).first().click()
     await page.locator('.live-responses-table .response-col_status', { hasText: '200' }).first().waitFor({ timeout: 15000 })

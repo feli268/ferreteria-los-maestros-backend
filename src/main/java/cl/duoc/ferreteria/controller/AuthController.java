@@ -33,7 +33,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    @Operation(summary = "Iniciar sesión", description = "Devuelve un token JWT para usar en el encabezado Authorization: Bearer <token>.")
+    @Operation(summary = "Iniciar sesión", description = "Devuelve un token JWT para usar en el encabezado Authorization: Bearer TOKEN.")
     public AuthResponse login(@RequestBody LoginRequest req) {
         return auth.login(req);
     }
