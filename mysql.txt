@@ -1,0 +1,181 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
++------------------------------+
+| titulo                       |
++------------------------------+
+| TABLAS DE LA BASE ferreteria |
++------------------------------+
++----------------------+
+| Tables_in_ferreteria |
++----------------------+
+| boleta               |
+| categoria            |
+| detalle_boleta       |
+| producto             |
+| usuario              |
++----------------------+
++---------------------+
+| titulo              |
++---------------------+
+| ESTRUCTURA: usuario |
++---------------------+
++-----------+--------------------------------------------+------+-----+---------+-------+
+| Field     | Type                                       | Null | Key | Default | Extra |
++-----------+--------------------------------------------+------+-----+---------+-------+
+| run       | varchar(9)                                 | NO   | PRI | NULL    |       |
+| apellidos | varchar(100)                               | NO   |     | NULL    |       |
+| comuna    | varchar(60)                                | NO   |     | NULL    |       |
+| direccion | varchar(300)                               | NO   |     | NULL    |       |
+| email     | varchar(100)                               | NO   | UNI | NULL    |       |
+| nombre    | varchar(50)                                | NO   |     | NULL    |       |
+| password  | varchar(100)                               | NO   |     | NULL    |       |
+| region    | varchar(60)                                | NO   |     | NULL    |       |
+| rol       | enum('ADMINISTRADOR','CLIENTE','VENDEDOR') | NO   |     | NULL    |       |
++-----------+--------------------------------------------+------+-----+---------+-------+
++-----------------------+
+| titulo                |
++-----------------------+
+| ESTRUCTURA: categoria |
++-----------------------+
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| id          | varchar(50)  | NO   | PRI | NULL    |       |
+| descripcion | varchar(200) | YES  |     | NULL    |       |
+| icono       | varchar(16)  | YES  |     | NULL    |       |
+| nombre      | varchar(40)  | NO   | UNI | NULL    |       |
+| orden       | int          | NO   |     | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
++----------------------+
+| titulo               |
++----------------------+
+| ESTRUCTURA: producto |
++----------------------+
++----------------------+--------------+------+-----+---------+-------+
+| Field                | Type         | Null | Key | Default | Extra |
++----------------------+--------------+------+-----+---------+-------+
+| id                   | varchar(12)  | NO   | PRI | NULL    |       |
+| descripcion          | varchar(500) | YES  |     | NULL    |       |
+| descuento_porcentaje | int          | NO   |     | NULL    |       |
+| icono                | varchar(16)  | YES  |     | NULL    |       |
+| marca                | varchar(60)  | YES  |     | NULL    |       |
+| nombre               | varchar(100) | NO   |     | NULL    |       |
+| orden                | int          | NO   |     | NULL    |       |
+| precio               | int          | NO   |     | NULL    |       |
+| stock                | int          | NO   |     | NULL    |       |
+| stock_critico        | int          | NO   |     | NULL    |       |
+| subcategoria         | varchar(60)  | YES  |     | NULL    |       |
+| categoria_id         | varchar(50)  | NO   | MUL | NULL    |       |
++----------------------+--------------+------+-----+---------+-------+
++--------------------+
+| titulo             |
++--------------------+
+| ESTRUCTURA: boleta |
++--------------------+
++-------------------+----------------------------+------+-----+---------+----------------+
+| Field             | Type                       | Null | Key | Default | Extra          |
++-------------------+----------------------------+------+-----+---------+----------------+
+| id                | bigint                     | NO   | PRI | NULL    | auto_increment |
+| calle             | varchar(300)               | NO   |     | NULL    |                |
+| cliente_apellidos | varchar(100)               | NO   |     | NULL    |                |
+| cliente_email     | varchar(100)               | NO   |     | NULL    |                |
+| cliente_nombre    | varchar(50)                | NO   |     | NULL    |                |
+| comuna            | varchar(60)                | NO   |     | NULL    |                |
+| costo_envio       | int                        | NO   |     | NULL    |                |
+| cupon_codigo      | varchar(30)                | YES  |     | NULL    |                |
+| cupon_porcentaje  | int                        | NO   |     | NULL    |                |
+| departamento      | varchar(50)                | YES  |     | NULL    |                |
+| entrega_etiqueta  | varchar(60)                | NO   |     | NULL    |                |
+| entrega_id        | varchar(20)                | NO   |     | NULL    |                |
+| estado            | enum('PAGADA','RECHAZADA') | NO   |     | NULL    |                |
+| fecha             | datetime(6)                | NO   |     | NULL    |                |
+| indicaciones      | varchar(500)               | YES  |     | NULL    |                |
+| metodo_pago       | varchar(30)                | NO   |     | NULL    |                |
+| monto_bruto       | int                        | NO   |     | NULL    |                |
+| monto_descuento   | int                        | NO   |     | NULL    |                |
+| monto_iva         | int                        | NO   |     | NULL    |                |
+| monto_neto        | int                        | NO   |     | NULL    |                |
+| monto_total       | int                        | NO   |     | NULL    |                |
+| motivo_rechazo    | varchar(200)               | YES  |     | NULL    |                |
+| numero            | varchar(20)                | NO   | UNI | NULL    |                |
+| region            | varchar(60)                | NO   |     | NULL    |                |
+| usuario_run       | varchar(9)                 | YES  | MUL | NULL    |                |
++-------------------+----------------------------+------+-----+---------+----------------+
++----------------------------+
+| titulo                     |
++----------------------------+
+| ESTRUCTURA: detalle_boleta |
++----------------------------+
++-----------------+--------------+------+-----+---------+----------------+
+| Field           | Type         | Null | Key | Default | Extra          |
++-----------------+--------------+------+-----+---------+----------------+
+| id              | bigint       | NO   | PRI | NULL    | auto_increment |
+| cantidad        | int          | NO   |     | NULL    |                |
+| icono           | varchar(16)  | YES  |     | NULL    |                |
+| nombre_producto | varchar(100) | NO   |     | NULL    |                |
+| precio_unitario | int          | NO   |     | NULL    |                |
+| subtotal        | int          | NO   |     | NULL    |                |
+| boleta_id       | bigint       | NO   | MUL | NULL    |                |
+| producto_id     | varchar(12)  | NO   | MUL | NULL    |                |
++-----------------+--------------+------+-----+---------+----------------+
++-------------------------------+
+| titulo                        |
++-------------------------------+
+| RELACIONES (claves foráneas)  |
++-------------------------------+
++----------------+--------------+------------+----------------------+
+| tabla          | columna      | referencia | columna_referenciada |
++----------------+--------------+------------+----------------------+
+| boleta         | usuario_run  | usuario    | run                  |
+| detalle_boleta | boleta_id    | boleta     | id                   |
+| detalle_boleta | producto_id  | producto   | id                   |
+| producto       | categoria_id | categoria  | id                   |
++----------------+--------------+------------+----------------------+
++---------------------------------+
+| titulo                          |
++---------------------------------+
+| CANTIDAD DE REGISTROS POR TABLA |
++---------------------------------+
++----------------+-----------+
+| tabla          | registros |
++----------------+-----------+
+| categoria      |         5 |
+| producto       |        17 |
+| usuario        |         6 |
+| boleta         |         8 |
+| detalle_boleta |        11 |
++----------------+-----------+
++---------------------------------------------------------+
+| titulo                                                  |
++---------------------------------------------------------+
+| USUARIOS: las contraseñas se guardan cifradas (BCrypt)  |
++---------------------------------------------------------+
++-----------+---------------------------+---------------+-----------------+------------+
+| run       | email                     | rol           | inicio_del_hash | largo_hash |
++-----------+---------------------------+---------------+-----------------+------------+
+| 111111111 | admin@duoc.cl             | ADMINISTRADOR | $2a$10$         |         60 |
+| 100000008 | nuevo.cliente@gmail.com   | CLIENTE       | $2a$10$         |         60 |
+| 123456785 | maria.rojas@gmail.com     | CLIENTE       | $2a$10$         |         60 |
+| 189998880 | contratista@gmail.com     | CLIENTE       | $2a$10$         |         60 |
+| 176543213 | pedro.soto@duoc.cl        | VENDEDOR      | $2a$10$         |         60 |
+| 222222222 | vendedor@profesor.duoc.cl | VENDEDOR      | $2a$10$         |         60 |
++-----------+---------------------------+---------------+-----------------+------------+
++----------------------------------------------------------------------------+
+| titulo                                                                     |
++----------------------------------------------------------------------------+
+| BOLETAS Y SU DETALLE (JOIN boleta - detalle_boleta - producto - categoria) |
++----------------------------------------------------------------------------+
++--------------+-----------+-------------+---------------------------------+----------+--------------------+
+| numero       | estado    | monto_total | nombre_producto                 | cantidad | categoria          |
++--------------+-----------+-------------+---------------------------------+----------+--------------------+
+| 20260928-001 | PAGADA    |       80700 | Cemento Polpaico gris 25 kg     |       10 | Mat. Construcción  |
+| 20260928-001 | PAGADA    |       80700 | Mortero cola cerámica 25 kg     |        4 | Mat. Construcción  |
+| 20261002-001 | PAGADA    |       49899 | Taladro Percutor 650W           |        1 | Herramientas       |
+| 20261002-001 | PAGADA    |       49899 | Ampolleta LED 12W luz fría      |        6 | Electricidad       |
+| 20261008-001 | PAGADA    |       53411 | Látex interior blanco 1 galón   |        3 | Pinturas           |
+| 20261008-001 | PAGADA    |       53411 | Rodillo profesional 23 cm       |        3 | Pinturas           |
+| 20261012-001 | RECHAZADA |       62500 | Tubo PVC Sanitario 110 mm 3 m   |        5 | Gasfitería         |
+| 20261113-001 | PAGADA    |       10381 | Cemento Polpaico gris 25 kg     |        1 | Mat. Construcción  |
+| 20261113-002 | RECHAZADA |       13980 | Martillo carpintero 16 oz       |        1 | Herramientas       |
+| 20261113-003 | PAGADA    |        8230 | Arena fina construcción 25 kg   |        2 | Mat. Construcción  |
+| 20261113-004 | RECHAZADA |        6790 | Arena fina construcción 25 kg   |        1 | Mat. Construcción  |
++--------------+-----------+-------------+---------------------------------+----------+--------------------+

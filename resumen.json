@@ -1,0 +1,237 @@
+[
+  {
+    "escenario": "tienda",
+    "paso": "Inicio",
+    "ok": true
+  },
+  {
+    "escenario": "tienda",
+    "paso": "Catálogo con filtro por texto",
+    "ok": true
+  },
+  {
+    "escenario": "tienda",
+    "paso": "Detalle de producto",
+    "ok": true
+  },
+  {
+    "escenario": "tienda",
+    "paso": "Carrito con cupón",
+    "ok": true
+  },
+  {
+    "escenario": "tienda",
+    "paso": "Checkout con errores de validación",
+    "ok": true
+  },
+  {
+    "escenario": "tienda",
+    "paso": "Compra exitosa (pago aprobado)",
+    "ok": true
+  },
+  {
+    "escenario": "tienda",
+    "paso": "El stock se descuenta después de pagar",
+    "ok": true
+  },
+  {
+    "escenario": "tienda",
+    "paso": "Compra fallida (pago rechazado)",
+    "ok": true
+  },
+  {
+    "escenario": "cliente",
+    "paso": "Formulario de registro con datos",
+    "ok": true
+  },
+  {
+    "escenario": "cliente",
+    "paso": "Registro correcto lleva al inicio de sesión",
+    "ok": true
+  },
+  {
+    "escenario": "cliente",
+    "paso": "Registrar el mismo correo otra vez muestra el error del backend",
+    "ok": true
+  },
+  {
+    "escenario": "cliente",
+    "paso": "Ingreso con clave incorrecta",
+    "ok": true
+  },
+  {
+    "escenario": "cliente",
+    "paso": "Ingreso correcto del cliente",
+    "ok": true
+  },
+  {
+    "escenario": "cliente",
+    "paso": "El cliente no puede entrar al panel",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Pantalla de inicio de sesión",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Ingreso del administrador y dashboard",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Lista de productos",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Crear un producto",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Crear con un código repetido muestra el error del backend",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Editar el precio de un producto",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Un producto con ventas no se puede eliminar (409)",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Eliminar el producto de prueba",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Detalle de un producto",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Productos con stock crítico y reporte de inventario",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Categorías: lista y alta",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Una categoría con productos no se puede eliminar (409)",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Eliminar la categoría de prueba",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Usuarios: lista y alta de un vendedor",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Detalle de un usuario",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Órdenes: lista y detalle",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Reportes de ventas",
+    "ok": true
+  },
+  {
+    "escenario": "administrador",
+    "paso": "Mi perfil",
+    "ok": true
+  },
+  {
+    "escenario": "vendedor",
+    "paso": "Ingreso del vendedor: va directo a la lista de productos",
+    "ok": true
+  },
+  {
+    "escenario": "vendedor",
+    "paso": "El menú del vendedor solo tiene Productos y Órdenes",
+    "ok": true
+  },
+  {
+    "escenario": "vendedor",
+    "paso": "Detalle de producto (solo lectura)",
+    "ok": true
+  },
+  {
+    "escenario": "vendedor",
+    "paso": "Lista y detalle de órdenes",
+    "ok": true
+  },
+  {
+    "escenario": "vendedor",
+    "paso": "Las demás pantallas quedan bloqueadas (usuarios y crear producto)",
+    "ok": true
+  },
+  {
+    "escenario": "movil",
+    "paso": "Inicio y catálogo en pantalla de teléfono",
+    "ok": true
+  },
+  {
+    "escenario": "movil",
+    "paso": "Panel del administrador en pantalla de teléfono",
+    "ok": true
+  },
+  {
+    "escenario": "seguridad-api",
+    "paso": "Pruebas de acceso por rol",
+    "ok": true
+  },
+  {
+    "escenario": "seguridad-api",
+    "paso": "Captura de la tabla de respuestas",
+    "ok": true
+  },
+  {
+    "escenario": "swagger",
+    "paso": "Swagger UI con todos los endpoints",
+    "ok": true
+  },
+  {
+    "escenario": "swagger",
+    "paso": "Detalle de un endpoint en Swagger",
+    "ok": true
+  },
+  {
+    "escenario": "swagger",
+    "paso": "Probar POST /auth/login desde Swagger (Try it out → Execute)",
+    "ok": true
+  },
+  {
+    "escenario": "swagger",
+    "paso": "Autorizar con el token y probar GET /usuarios desde Swagger",
+    "ok": true
+  },
+  {
+    "escenario": "swagger",
+    "paso": "Esquema OpenAPI (JSON)",
+    "ok": true
+  },
+  {
+    "escenario": "servidor-caido",
+    "paso": "El frontend avisa que no puede conectar",
+    "ok": true
+  }
+]

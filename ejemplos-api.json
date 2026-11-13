@@ -1,0 +1,688 @@
+[
+  {
+    "descripcion": "Catálogo público, sin token",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "solicitud": null,
+    "estado": 200,
+    "respuesta": [
+      {
+        "id": "MC001",
+        "name": "Cemento Polpaico gris 25 kg",
+        "categoryId": "mat-construccion",
+        "subcategory": "Cementos",
+        "brand": "Polpaico",
+        "price": 5990,
+        "discountPercent": 0,
+        "stock": 79,
+        "criticalStock": 20,
+        "icon": "🧱",
+        "description": "Cemento de alta resistencia para estructuras generales y radieres."
+      },
+      "… (16 más)"
+    ]
+  },
+  {
+    "descripcion": "Categorías, sin token",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "solicitud": null,
+    "estado": 200,
+    "respuesta": [
+      {
+        "id": "mat-construccion",
+        "name": "Mat. Construcción",
+        "icon": "🧱",
+        "description": "Cementos, morteros, áridos y fierros para la obra gruesa."
+      },
+      "… (4 más)"
+    ]
+  },
+  {
+    "descripcion": "Detalle de un producto, sin token",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos/HE001",
+    "solicitud": null,
+    "estado": 200,
+    "respuesta": {
+      "id": "HE001",
+      "name": "Taladro Percutor 650W",
+      "categoryId": "herramientas",
+      "subcategory": "Eléctricas",
+      "brand": "Bosch",
+      "price": 42990,
+      "discountPercent": 10,
+      "stock": 15,
+      "criticalStock": 4,
+      "icon": "⚙️",
+      "description": "Taladro percutor reversible con mandril de 13 mm para trabajo en concreto y metal."
+    }
+  },
+  {
+    "descripcion": "Producto inexistente",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos/NOEXISTE",
+    "solicitud": null,
+    "estado": 404,
+    "respuesta": {
+      "status": 404,
+      "error": "Not Found",
+      "message": "El producto \"NOEXISTE\" no existe.",
+      "errors": {},
+      "path": "/api/v1/productos/NOEXISTE",
+      "timestamp": "2026-11-13T22:45:33.757216095Z"
+    }
+  },
+  {
+    "descripcion": "Usuarios sin token",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "solicitud": null,
+    "estado": 401,
+    "respuesta": {
+      "status": 401,
+      "error": "Unauthorized",
+      "message": "Debes iniciar sesión para usar este recurso.",
+      "errors": {},
+      "path": "/api/v1/usuarios",
+      "timestamp": "2026-11-13T22:45:33.775039321Z"
+    }
+  },
+  {
+    "descripcion": "Token inválido en órdenes",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "solicitud": null,
+    "estado": 401,
+    "respuesta": {
+      "status": 401,
+      "error": "Unauthorized",
+      "message": "Debes iniciar sesión para usar este recurso.",
+      "errors": {},
+      "path": "/api/v1/boletas",
+      "timestamp": "2026-11-13T22:45:33.792098388Z"
+    }
+  },
+  {
+    "descripcion": "Login de contratista@gmail.com",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "solicitud": {
+      "email": "contratista@gmail.com",
+      "password": "cliente1"
+    },
+    "estado": 200,
+    "respuesta": {
+      "token": "eyJhbGciOiJIUzUxMiJ9.eyJ…",
+      "tokenType": "Bearer",
+      "expiresIn": 28800,
+      "user": {
+        "run": "189998880",
+        "name": "Felipe",
+        "lastname": "Cortés",
+        "email": "contratista@gmail.com",
+        "role": "Cliente",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "address": "Calle Las Lilas 450"
+      }
+    }
+  },
+  {
+    "descripcion": "Cliente intenta listar usuarios",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "solicitud": null,
+    "estado": 403,
+    "respuesta": {
+      "status": 403,
+      "error": "Forbidden",
+      "message": "Tu rol no tiene permiso para esta operación.",
+      "errors": {},
+      "path": "/api/v1/usuarios",
+      "timestamp": "2026-11-13T22:45:33.915743258Z"
+    }
+  },
+  {
+    "descripcion": "Cliente intenta listar órdenes",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "solicitud": null,
+    "estado": 403,
+    "respuesta": {
+      "status": 403,
+      "error": "Forbidden",
+      "message": "Tu rol no tiene permiso para esta operación.",
+      "errors": {},
+      "path": "/api/v1/boletas",
+      "timestamp": "2026-11-13T22:45:33.924976753Z"
+    }
+  },
+  {
+    "descripcion": "Login de vendedor@profesor.duoc.cl",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "solicitud": {
+      "email": "vendedor@profesor.duoc.cl",
+      "password": "vende123"
+    },
+    "estado": 200,
+    "respuesta": {
+      "token": "eyJhbGciOiJIUzUxMiJ9.eyJ…",
+      "tokenType": "Bearer",
+      "expiresIn": 28800,
+      "user": {
+        "run": "222222222",
+        "name": "Dario",
+        "lastname": "Sagredo",
+        "email": "vendedor@profesor.duoc.cl",
+        "role": "Vendedor",
+        "region": "Región de Coquimbo",
+        "comuna": "Coquimbo",
+        "address": "Calle Videla 505"
+      }
+    }
+  },
+  {
+    "descripcion": "Vendedor lista órdenes",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "solicitud": null,
+    "estado": 200,
+    "respuesta": [
+      {
+        "number": "20261113-002",
+        "createdAt": "2026-11-13T22:44:07.624958Z",
+        "status": "Rechazada",
+        "failureReason": "Pago rechazado por el emisor de la tarjeta (simulación).",
+        "userRun": null,
+        "customer": {
+          "name": "Luis",
+          "lastname": "Gómez",
+          "email": "luis.gomez@duoc.cl"
+        },
+        "address": {
+          "street": "Calle 1",
+          "apartment": "",
+          "region": "Región de Valparaíso",
+          "comuna": "Quilpué",
+          "notes": ""
+        },
+        "delivery": {
+          "id": "despacho",
+          "label": "Despacho a domicilio / obra",
+          "cost": 4990
+        },
+        "paymentMethod": "tarjeta-rechazada",
+        "coupon": null,
+        "items": [
+          {
+            "productId": "HE003",
+            "name": "Martillo carpintero 16 oz",
+            "icon": "🔨",
+            "categoryId": "herramientas",
+            "quantity": 1,
+            "unitPrice": 8990,
+            "subtotal": 8990
+          }
+        ],
+        "totals": {
+          "gross": 8990,
+          "discount": 0,
+          "afterDiscount": 8990,
+          "shipping": 4990,
+          "net": 11748,
+          "iva": 2232,
+          "total": 13980
+        }
+      },
+      "… (5 más)"
+    ]
+  },
+  {
+    "descripcion": "Vendedor ve el detalle de una orden",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas/20261008-001",
+    "solicitud": null,
+    "estado": 200,
+    "respuesta": {
+      "number": "20261008-001",
+      "createdAt": "2026-10-08T11:40:00Z",
+      "status": "Pagada",
+      "failureReason": null,
+      "userRun": "189998880",
+      "customer": {
+        "name": "Felipe",
+        "lastname": "Cortés",
+        "email": "contratista@gmail.com"
+      },
+      "address": {
+        "street": "Calle Las Lilas 450",
+        "apartment": "",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "notes": ""
+      },
+      "delivery": {
+        "id": "despacho",
+        "label": "Despacho a domicilio / obra",
+        "cost": 0
+      },
+      "paymentMethod": "tarjeta",
+      "coupon": {
+        "code": "CONTRATISTA10",
+        "percent": 10
+      },
+      "items": [
+        {
+          "productId": "PI001",
+          "name": "Látex interior blanco 1 galón",
+          "icon": "🎨",
+          "categoryId": "pinturas",
+          "quantity": 3,
+          "unitPrice": 15192,
+          "subtotal": 45576
+        },
+        "… (1 más)"
+      ],
+      "totals": {
+        "gross": 59346,
+        "discount": 5935,
+        "afterDiscount": 53411,
+        "shipping": 0,
+        "net": 44883,
+        "iva": 8528,
+        "total": 53411
+      }
+    }
+  },
+  {
+    "descripcion": "Vendedor intenta crear un producto",
+    "metodo": "POST",
+    "ruta": "/api/v1/productos",
+    "solicitud": {
+      "id": "ZZ001",
+      "name": "X"
+    },
+    "estado": 403,
+    "respuesta": {
+      "status": 403,
+      "error": "Forbidden",
+      "message": "Tu rol no tiene permiso para esta operación.",
+      "errors": {},
+      "path": "/api/v1/productos",
+      "timestamp": "2026-11-13T22:45:34.069806465Z"
+    }
+  },
+  {
+    "descripcion": "Vendedor intenta listar usuarios",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "solicitud": null,
+    "estado": 403,
+    "respuesta": {
+      "status": 403,
+      "error": "Forbidden",
+      "message": "Tu rol no tiene permiso para esta operación.",
+      "errors": {},
+      "path": "/api/v1/usuarios",
+      "timestamp": "2026-11-13T22:45:34.084196823Z"
+    }
+  },
+  {
+    "descripcion": "Login de admin@duoc.cl",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "solicitud": {
+      "email": "admin@duoc.cl",
+      "password": "admin123"
+    },
+    "estado": 200,
+    "respuesta": {
+      "token": "eyJhbGciOiJIUzUxMiJ9.eyJ…",
+      "tokenType": "Bearer",
+      "expiresIn": 28800,
+      "user": {
+        "run": "111111111",
+        "name": "Eduardo",
+        "lastname": "Contreras",
+        "email": "admin@duoc.cl",
+        "role": "Administrador",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "address": "Av. Balmaceda 1020"
+      }
+    }
+  },
+  {
+    "descripcion": "Administrador lista usuarios",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "solicitud": null,
+    "estado": 200,
+    "respuesta": [
+      {
+        "run": "100000008",
+        "name": "Nuevo",
+        "lastname": "Cliente",
+        "email": "nuevo.cliente@gmail.com",
+        "role": "Cliente",
+        "region": "Región de Valparaíso",
+        "comuna": "Quilpué",
+        "address": "Calle 1 #123"
+      },
+      "… (5 más)"
+    ]
+  },
+  {
+    "descripcion": "Producto con datos inválidos",
+    "metodo": "POST",
+    "ruta": "/api/v1/productos",
+    "solicitud": {
+      "id": "",
+      "name": ""
+    },
+    "estado": 400,
+    "respuesta": {
+      "status": 400,
+      "error": "Bad Request",
+      "message": "Hay datos inválidos en la solicitud.",
+      "errors": {
+        "name": "El nombre es obligatorio.",
+        "price": "El precio es obligatorio.",
+        "stock": "El stock es obligatorio.",
+        "id": "El código es obligatorio (mínimo 3 caracteres).",
+        "categoryId": "Selecciona una categoría válida."
+      },
+      "path": "/api/v1/productos",
+      "timestamp": "2026-11-13T22:45:34.201156330Z"
+    }
+  },
+  {
+    "descripcion": "Producto con código repetido",
+    "metodo": "POST",
+    "ruta": "/api/v1/productos",
+    "solicitud": {
+      "id": "MC001",
+      "name": "Repetido",
+      "categoryId": "mat-construccion",
+      "price": 1000,
+      "discountPercent": 0,
+      "stock": 1,
+      "criticalStock": 1
+    },
+    "estado": 409,
+    "respuesta": {
+      "status": 409,
+      "error": "Conflict",
+      "message": "Ya existe un producto con este código.",
+      "errors": {
+        "id": "Ya existe un producto con este código."
+      },
+      "path": "/api/v1/productos",
+      "timestamp": "2026-11-13T22:45:34.218898683Z"
+    }
+  },
+  {
+    "descripcion": "Login con clave incorrecta",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "solicitud": {
+      "email": "admin@duoc.cl",
+      "password": "mala"
+    },
+    "estado": 401,
+    "respuesta": {
+      "status": 401,
+      "error": "Unauthorized",
+      "message": "Correo o contraseña incorrectos.",
+      "errors": {},
+      "path": "/api/v1/auth/login",
+      "timestamp": "2026-11-13T22:45:34.303485403Z"
+    }
+  },
+  {
+    "descripcion": "Compra con más unidades que el stock",
+    "metodo": "POST",
+    "ruta": "/api/v1/boletas",
+    "solicitud": {
+      "form": {
+        "name": "A",
+        "lastname": "B",
+        "email": "a@gmail.com",
+        "street": "Calle 1",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "deliveryId": "despacho",
+        "paymentMethod": "tarjeta"
+      },
+      "items": [
+        {
+          "id": "MC001",
+          "qty": 99999
+        }
+      ]
+    },
+    "estado": 400,
+    "respuesta": {
+      "status": 400,
+      "error": "Bad Request",
+      "message": "Hay datos inválidos en la solicitud.",
+      "errors": {
+        "cart": "No hay stock suficiente de \"Cemento Polpaico gris 25 kg\". Ajusta la cantidad en el carrito."
+      },
+      "path": "/api/v1/boletas",
+      "timestamp": "2026-11-13T22:45:34.313217871Z"
+    }
+  },
+  {
+    "descripcion": "Compra con un producto inexistente",
+    "metodo": "POST",
+    "ruta": "/api/v1/boletas",
+    "solicitud": {
+      "form": {
+        "name": "A",
+        "lastname": "B",
+        "email": "a@gmail.com",
+        "street": "Calle 1",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "deliveryId": "despacho",
+        "paymentMethod": "tarjeta"
+      },
+      "items": [
+        {
+          "id": "NOEXISTE",
+          "qty": 1
+        }
+      ]
+    },
+    "estado": 400,
+    "respuesta": {
+      "status": 400,
+      "error": "Bad Request",
+      "message": "Hay datos inválidos en la solicitud.",
+      "errors": {
+        "cart": "Tu carrito está vacío."
+      },
+      "path": "/api/v1/boletas",
+      "timestamp": "2026-11-13T22:45:34.322086870Z"
+    }
+  },
+  {
+    "descripcion": "Ruta inexistente con sesión",
+    "metodo": "GET",
+    "ruta": "/api/v1/no-existe",
+    "solicitud": null,
+    "estado": 404,
+    "respuesta": {
+      "status": 404,
+      "error": "Not Found",
+      "message": "La ruta solicitada no existe.",
+      "errors": {},
+      "path": "/api/v1/no-existe",
+      "timestamp": "2026-11-13T22:45:34.334961825Z"
+    }
+  },
+  {
+    "descripcion": "Datos del usuario con sesión (/auth/me)",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "solicitud": null,
+    "estado": 200,
+    "respuesta": {
+      "run": "111111111",
+      "name": "Eduardo",
+      "lastname": "Contreras",
+      "email": "admin@duoc.cl",
+      "role": "Administrador",
+      "region": "Región de Coquimbo",
+      "comuna": "La Serena",
+      "address": "Av. Balmaceda 1020"
+    }
+  },
+  {
+    "descripcion": "Compra aprobada de un invitado",
+    "metodo": "POST",
+    "ruta": "/api/v1/boletas",
+    "solicitud": {
+      "form": {
+        "name": "A",
+        "lastname": "B",
+        "email": "a@gmail.com",
+        "street": "Calle 1",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "deliveryId": "despacho",
+        "paymentMethod": "tarjeta"
+      },
+      "items": [
+        {
+          "id": "MC005",
+          "qty": 2
+        }
+      ],
+      "couponCode": "MAESTRO10"
+    },
+    "estado": 201,
+    "respuesta": {
+      "number": "20261113-003",
+      "createdAt": "2026-11-13T22:45:34.362935575Z",
+      "status": "Pagada",
+      "failureReason": null,
+      "userRun": null,
+      "customer": {
+        "name": "A",
+        "lastname": "B",
+        "email": "a@gmail.com"
+      },
+      "address": {
+        "street": "Calle 1",
+        "apartment": "",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "notes": ""
+      },
+      "delivery": {
+        "id": "despacho",
+        "label": "Despacho a domicilio / obra",
+        "cost": 4990
+      },
+      "paymentMethod": "tarjeta",
+      "coupon": {
+        "code": "MAESTRO10",
+        "percent": 10
+      },
+      "items": [
+        {
+          "productId": "MC005",
+          "name": "Arena fina construcción 25 kg",
+          "icon": "⏳",
+          "categoryId": "mat-construccion",
+          "quantity": 2,
+          "unitPrice": 1800,
+          "subtotal": 3600
+        }
+      ],
+      "totals": {
+        "gross": 3600,
+        "discount": 360,
+        "afterDiscount": 3240,
+        "shipping": 4990,
+        "net": 6916,
+        "iva": 1314,
+        "total": 8230
+      }
+    }
+  },
+  {
+    "descripcion": "Compra rechazada por el medio de pago",
+    "metodo": "POST",
+    "ruta": "/api/v1/boletas",
+    "solicitud": {
+      "form": {
+        "name": "A",
+        "lastname": "B",
+        "email": "a@gmail.com",
+        "street": "Calle 1",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "deliveryId": "despacho",
+        "paymentMethod": "tarjeta-rechazada"
+      },
+      "items": [
+        {
+          "id": "MC005",
+          "qty": 1
+        }
+      ]
+    },
+    "estado": 201,
+    "respuesta": {
+      "number": "20261113-004",
+      "createdAt": "2026-11-13T22:45:34.388582736Z",
+      "status": "Rechazada",
+      "failureReason": "Pago rechazado por el emisor de la tarjeta (simulación).",
+      "userRun": null,
+      "customer": {
+        "name": "A",
+        "lastname": "B",
+        "email": "a@gmail.com"
+      },
+      "address": {
+        "street": "Calle 1",
+        "apartment": "",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "notes": ""
+      },
+      "delivery": {
+        "id": "despacho",
+        "label": "Despacho a domicilio / obra",
+        "cost": 4990
+      },
+      "paymentMethod": "tarjeta-rechazada",
+      "coupon": null,
+      "items": [
+        {
+          "productId": "MC005",
+          "name": "Arena fina construcción 25 kg",
+          "icon": "⏳",
+          "categoryId": "mat-construccion",
+          "quantity": 1,
+          "unitPrice": 1800,
+          "subtotal": 1800
+        }
+      ],
+      "totals": {
+        "gross": 1800,
+        "discount": 0,
+        "afterDiscount": 1800,
+        "shipping": 4990,
+        "net": 5706,
+        "iva": 1084,
+        "total": 6790
+      }
+    }
+  }
+]

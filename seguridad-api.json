@@ -1,0 +1,227 @@
+[
+  {
+    "descripcion": "Catálogo público, sin token",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "token": "No",
+    "esperado": 200,
+    "estado": 200,
+    "mensaje": "17 elementos"
+  },
+  {
+    "descripcion": "Categorías, sin token",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "token": "No",
+    "esperado": 200,
+    "estado": 200,
+    "mensaje": "5 elementos"
+  },
+  {
+    "descripcion": "Detalle de un producto, sin token",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos/HE001",
+    "token": "No",
+    "esperado": 200,
+    "estado": 200,
+    "mensaje": "producto HE001"
+  },
+  {
+    "descripcion": "Producto inexistente",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos/NOEXISTE",
+    "token": "No",
+    "esperado": 404,
+    "estado": 404,
+    "mensaje": "El producto \"NOEXISTE\" no existe."
+  },
+  {
+    "descripcion": "Usuarios sin token",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "token": "No",
+    "esperado": 401,
+    "estado": 401,
+    "mensaje": "Debes iniciar sesión para usar este recurso."
+  },
+  {
+    "descripcion": "Token inválido en órdenes",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "token": "Sí",
+    "esperado": 401,
+    "estado": 401,
+    "mensaje": "Debes iniciar sesión para usar este recurso."
+  },
+  {
+    "descripcion": "Login de contratista@gmail.com",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "token": "No",
+    "esperado": 200,
+    "estado": 200,
+    "mensaje": "token JWT entregado"
+  },
+  {
+    "descripcion": "Cliente intenta listar usuarios",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "token": "Sí",
+    "esperado": 403,
+    "estado": 403,
+    "mensaje": "Tu rol no tiene permiso para esta operación."
+  },
+  {
+    "descripcion": "Cliente intenta listar órdenes",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "token": "Sí",
+    "esperado": 403,
+    "estado": 403,
+    "mensaje": "Tu rol no tiene permiso para esta operación."
+  },
+  {
+    "descripcion": "Login de vendedor@profesor.duoc.cl",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "token": "No",
+    "esperado": 200,
+    "estado": 200,
+    "mensaje": "token JWT entregado"
+  },
+  {
+    "descripcion": "Vendedor lista órdenes",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "token": "Sí",
+    "esperado": 200,
+    "estado": 200,
+    "mensaje": "6 elementos"
+  },
+  {
+    "descripcion": "Vendedor ve el detalle de una orden",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas/20261008-001",
+    "token": "Sí",
+    "esperado": 200,
+    "estado": 200,
+    "mensaje": "boleta 20261008-001"
+  },
+  {
+    "descripcion": "Vendedor intenta crear un producto",
+    "metodo": "POST",
+    "ruta": "/api/v1/productos",
+    "token": "Sí",
+    "esperado": 403,
+    "estado": 403,
+    "mensaje": "Tu rol no tiene permiso para esta operación."
+  },
+  {
+    "descripcion": "Vendedor intenta listar usuarios",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "token": "Sí",
+    "esperado": 403,
+    "estado": 403,
+    "mensaje": "Tu rol no tiene permiso para esta operación."
+  },
+  {
+    "descripcion": "Login de admin@duoc.cl",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "token": "No",
+    "esperado": 200,
+    "estado": 200,
+    "mensaje": "token JWT entregado"
+  },
+  {
+    "descripcion": "Administrador lista usuarios",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "token": "Sí",
+    "esperado": 200,
+    "estado": 200,
+    "mensaje": "6 elementos"
+  },
+  {
+    "descripcion": "Producto con datos inválidos",
+    "metodo": "POST",
+    "ruta": "/api/v1/productos",
+    "token": "Sí",
+    "esperado": 400,
+    "estado": 400,
+    "mensaje": "Hay datos inválidos en la solicitud."
+  },
+  {
+    "descripcion": "Producto con código repetido",
+    "metodo": "POST",
+    "ruta": "/api/v1/productos",
+    "token": "Sí",
+    "esperado": 409,
+    "estado": 409,
+    "mensaje": "Ya existe un producto con este código."
+  },
+  {
+    "descripcion": "Login con clave incorrecta",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "token": "No",
+    "esperado": 401,
+    "estado": 401,
+    "mensaje": "Correo o contraseña incorrectos."
+  },
+  {
+    "descripcion": "Compra con más unidades que el stock",
+    "metodo": "POST",
+    "ruta": "/api/v1/boletas",
+    "token": "No",
+    "esperado": 400,
+    "estado": 400,
+    "mensaje": "Hay datos inválidos en la solicitud."
+  },
+  {
+    "descripcion": "Compra con un producto inexistente",
+    "metodo": "POST",
+    "ruta": "/api/v1/boletas",
+    "token": "No",
+    "esperado": 400,
+    "estado": 400,
+    "mensaje": "Hay datos inválidos en la solicitud."
+  },
+  {
+    "descripcion": "Ruta inexistente con sesión",
+    "metodo": "GET",
+    "ruta": "/api/v1/no-existe",
+    "token": "Sí",
+    "esperado": 404,
+    "estado": 404,
+    "mensaje": "La ruta solicitada no existe."
+  },
+  {
+    "descripcion": "Datos del usuario con sesión (/auth/me)",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "token": "Sí",
+    "esperado": 200,
+    "estado": 200,
+    "mensaje": ""
+  },
+  {
+    "descripcion": "Compra aprobada de un invitado",
+    "metodo": "POST",
+    "ruta": "/api/v1/boletas",
+    "token": "No",
+    "esperado": 201,
+    "estado": 201,
+    "mensaje": "boleta 20261113-003"
+  },
+  {
+    "descripcion": "Compra rechazada por el medio de pago",
+    "metodo": "POST",
+    "ruta": "/api/v1/boletas",
+    "token": "No",
+    "esperado": 201,
+    "estado": 201,
+    "mensaje": "boleta 20261113-004"
+  }
+]

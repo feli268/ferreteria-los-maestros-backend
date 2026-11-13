@@ -1,0 +1,14 @@
+
+> ferreteria-los-maestros-react@2.0.0 build
+> vite build
+
+[36mvite v8.3.4 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 404 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.62 kB │ gzip:   0.37 kB
+dist/assets/index-ByRb5AdK.css  233.63 kB │ gzip:  31.83 kB
+dist/assets/index-Cshha9sM.js   476.36 kB │ gzip: 149.33 kB
+
+[32m✓ built in 755ms[39m

@@ -1,0 +1,1080 @@
+[
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "POST",
+    "ruta": "/api/v1/boletas",
+    "estado": 201,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "tienda",
+    "metodo": "POST",
+    "ruta": "/api/v1/boletas",
+    "estado": 201,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/registro",
+    "estado": 201,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/registro",
+    "estado": 409,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "estado": 401,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "cliente",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "POST",
+    "ruta": "/api/v1/productos",
+    "estado": 201,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "PUT",
+    "ruta": "/api/v1/productos/TST001",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "DELETE",
+    "ruta": "/api/v1/productos/PI003",
+    "estado": 409,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "DELETE",
+    "ruta": "/api/v1/productos/TST001",
+    "estado": 204,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "POST",
+    "ruta": "/api/v1/categorias",
+    "estado": 201,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "DELETE",
+    "ruta": "/api/v1/categorias/jardineria",
+    "estado": 204,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "POST",
+    "ruta": "/api/v1/usuarios",
+    "estado": 201,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "administrador",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/categorias",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/productos",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "vendedor",
+    "metodo": "GET",
+    "ruta": "/api/v1/boletas",
+    "estado": 200,
+    "conToken": true
+  },
+  {
+    "escenario": "swagger",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "estado": 200,
+    "conToken": false
+  },
+  {
+    "escenario": "swagger",
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios",
+    "estado": 200,
+    "conToken": true
+  }
+]
