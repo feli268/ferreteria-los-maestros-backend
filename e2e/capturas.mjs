@@ -73,15 +73,21 @@ const foto = async (page, nombre, completa = false, conAviso = false) => {
   // Vuelve al inicio de la página (y de cualquier panel con scroll propio); no cambia el contenido.
   await page
     .evaluate(() => {
-      window.scrollTo(0, 0)
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       document.querySelectorAll('*').forEach((e) => {
         if (e.scrollTop) e.scrollTop = 0
       })
     })
     .catch(() => {})
-  // Si no es evidencia, se espera a que se cierren los avisos emergentes para que no tapen la pantalla.
-  if (!conAviso) await page.locator('.toast').first().waitFor({ state: 'detached', timeout: 8000 }).catch(() => {})
-  await page.waitForTimeout(250)
+  if (conAviso) {
+    // El aviso entra con una animación: se espera a que esté completo.
+    await page.locator('.toast.show').first().waitFor({ timeout: 5000 }).catch(() => {})
+    await page.waitForTimeout(700)
+  } else {
+    // Si no es evidencia, se espera a que se cierren los avisos emergentes para que no tapen la pantalla.
+    await page.locator('.toast').first().waitFor({ state: 'detached', timeout: 8000 }).catch(() => {})
+  }
+  await page.waitForTimeout(400)
   await page.screenshot({ path: path.join(SHOTS, `${nombre}.png`), fullPage: completa })
 }
 const ver = (page, texto, ms = 8000) => page.getByText(texto).first().waitFor({ timeout: ms })
@@ -358,6 +364,11 @@ console.log('\n== Administrador ==')
     await ver(page, 'pedro.soto@duoc.cl')
     await foto(page, '39-admin-usuario-creado')
   })
+  await paso('Detalle de un usuario', async () => {
+    await page.goto(FRONT + '/admin/usuarios/222222222')
+    await ver(page, 'vendedor@profesor.duoc.cl')
+    await foto(page, '39b-admin-usuario-detalle')
+  })
   await paso('Órdenes: lista y detalle', async () => {
     await page.goto(FRONT + '/admin/ordenes')
     await verRol(page, 'heading', 'Órdenes')
@@ -422,10 +433,35 @@ console.log('\n== Vendedor ==')
   await ctx.close()
 }
 
+// ---------------------------------------------------------------- 4b. Diseño responsivo (teléfono)
+escenario = 'movil'
+console.log('\n== Teléfono (390 x 844) ==')
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'es-CL', deviceScaleFactor: 2 })
+  const page = await ctx.newPage()
+  await paso('Inicio y catálogo en pantalla de teléfono', async () => {
+    await page.goto(FRONT + '/')
+    await ver(page, 'Compra por categoría')
+    await foto(page, '80-movil-inicio')
+    await page.goto(FRONT + '/productos')
+    await page.locator('[data-testid^="producto-"]').first().waitFor()
+    await foto(page, '81-movil-catalogo')
+  })
+  await paso('Panel del administrador en pantalla de teléfono', async () => {
+    await iniciarSesion(page, 'admin@duoc.cl', 'admin123')
+    await verRol(page, 'heading', 'Dashboard')
+    await page.goto(FRONT + '/admin/productos')
+    await verRol(page, 'heading', 'Productos')
+    await foto(page, '82-movil-admin-productos')
+  })
+  await ctx.close()
+}
+
 // ---------------------------------------------------------------- 5. Seguridad de la API (respuestas reales)
 escenario = 'seguridad-api'
 console.log('\n== Seguridad de la API ==')
 const pruebasApi = []
+const ejemplos = [] // solicitudes y respuestas reales (resumidas) para el documento de APIs
 {
   const llamar = async (descripcion, metodo, ruta, { token, cuerpo, esperado } = {}) => {
     const r = await fetch(API + '/api/v1' + ruta, {
@@ -438,12 +474,21 @@ const pruebasApi = []
     try { json = texto ? JSON.parse(texto) : null } catch { /* sin JSON */ }
     const mensaje = json?.message ?? (Array.isArray(json) ? `${json.length} elementos` : json?.number ? `boleta ${json.number}` : json?.id && json?.name ? `producto ${json.id}` : json?.token ? 'token JWT entregado' : '')
     pruebasApi.push({ descripcion, metodo, ruta: '/api/v1' + ruta, token: token ? 'Sí' : 'No', esperado, estado: r.status, mensaje })
+    const resumir = (v) => {
+      if (Array.isArray(v)) return v.length > 1 ? [resumir(v[0]), `… (${v.length - 1} más)`] : v.map(resumir)
+      if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'token' && typeof x === 'string' ? x.slice(0, 24) + '…' : resumir(x)]))
+      return v
+    }
+    ejemplos.push({ descripcion, metodo, ruta: '/api/v1' + ruta, solicitud: cuerpo ?? null, estado: r.status, respuesta: resumir(json) })
     return { status: r.status, json }
   }
   const sesion = async (correo, password) => (await llamar(`Login de ${correo}`, 'POST', '/auth/login', { cuerpo: { email: correo, password }, esperado: 200 })).json?.token
 
   await paso('Pruebas de acceso por rol', async () => {
     await llamar('Catálogo público, sin token', 'GET', '/productos', { esperado: 200 })
+    await llamar('Categorías, sin token', 'GET', '/categorias', { esperado: 200 })
+    await llamar('Detalle de un producto, sin token', 'GET', '/productos/HE001', { esperado: 200 })
+    await llamar('Producto inexistente', 'GET', '/productos/NOEXISTE', { esperado: 404 })
     await llamar('Usuarios sin token', 'GET', '/usuarios', { esperado: 401 })
     await llamar('Token inválido en órdenes', 'GET', '/boletas', { token: 'token.invalido.123', esperado: 401 })
     const cliente = await sesion('contratista@gmail.com', 'cliente1')
@@ -466,6 +511,11 @@ const pruebasApi = []
     await llamar('Compra con un producto inexistente', 'POST', '/boletas', { esperado: 400,
       cuerpo: { form: formulario, items: [{ id: 'NOEXISTE', qty: 1 }] } })
     await llamar('Ruta inexistente con sesión', 'GET', '/no-existe', { token: admin, esperado: 404 })
+    await llamar('Datos del usuario con sesión (/auth/me)', 'GET', '/auth/me', { token: admin, esperado: 200 })
+    await llamar('Compra aprobada de un invitado', 'POST', '/boletas', { esperado: 201,
+      cuerpo: { form: formulario, items: [{ id: 'MC005', qty: 2 }], couponCode: 'MAESTRO10' } })
+    await llamar('Compra rechazada por el medio de pago', 'POST', '/boletas', { esperado: 201,
+      cuerpo: { form: { ...formulario, paymentMethod: 'tarjeta-rechazada' }, items: [{ id: 'MC005', qty: 1 }] } })
     const fallos = pruebasApi.filter((p) => p.esperado !== p.estado)
     esperar(fallos.length === 0, 'respuestas distintas a las esperadas: ' + fallos.map((f) => `${f.descripcion} (${f.estado})`).join('; '))
   })
@@ -484,6 +534,7 @@ const pruebasApi = []
     <table><tr><th>Prueba</th><th>Solicitud</th><th>Con token</th><th>Código HTTP</th><th>Mensaje de la respuesta</th></tr>${filas}</table>`
   fs.writeFileSync(path.join(OUT, 'seguridad-api.html'), html)
   fs.writeFileSync(path.join(OUT, 'seguridad-api.json'), JSON.stringify(pruebasApi, null, 2))
+  fs.writeFileSync(path.join(OUT, 'ejemplos-api.json'), JSON.stringify(ejemplos, null, 2))
   const { ctx, page } = await nuevaPagina()
   await paso('Captura de la tabla de respuestas', async () => {
     await page.setViewportSize({ width: 1366, height: 800 })
@@ -498,15 +549,39 @@ escenario = 'swagger'
 console.log('\n== Swagger ==')
 {
   const { ctx, page } = await nuevaPagina()
+  const loginBloque = page.locator('.opblock-post', { has: page.locator('[data-path="/api/v1/auth/login"]') }).first()
   await paso('Swagger UI con todos los endpoints', async () => {
     await page.goto(API + '/swagger-ui.html')
     await page.locator('.opblock-summary').first().waitFor({ timeout: 20000 })
     await foto(page, '61-swagger-endpoints', true)
   })
   await paso('Detalle de un endpoint en Swagger', async () => {
-    await page.locator('.opblock-summary', { hasText: '/api/v1/auth/login' }).first().click()
-    await page.waitForTimeout(400)
-    await foto(page, '62-swagger-login-detalle')
+    await loginBloque.locator('.opblock-summary').click()
+    await page.waitForTimeout(500)
+    await loginBloque.screenshot({ path: path.join(SHOTS, '62-swagger-login-detalle.png') })
+  })
+  await paso('Probar POST /auth/login desde Swagger (Try it out → Execute)', async () => {
+    await page.locator('.opblock-body textarea').first().waitFor()
+    await page.getByRole('button', { name: 'Try it out' }).first().click()
+    await page.locator('.opblock-body textarea').first().fill(JSON.stringify({ email: 'admin@duoc.cl', password: 'admin123' }, null, 2))
+    await page.getByRole('button', { name: 'Execute' }).first().click()
+    await page.locator('.live-responses-table .response-col_status', { hasText: '200' }).first().waitFor({ timeout: 15000 })
+    await loginBloque.screenshot({ path: path.join(SHOTS, '63-swagger-login-ejecutado.png') })
+  })
+  await paso('Autorizar con el token y probar GET /usuarios desde Swagger', async () => {
+    const respuesta = await page.locator('.live-responses-table .microlight').first().innerText()
+    const token = JSON.parse(respuesta).token
+    esperar(Boolean(token), 'la respuesta del login no trae token')
+    await page.getByRole('button', { name: 'Authorize' }).first().click()
+    await page.locator('.auth-container input[type="text"]').first().fill(token)
+    await page.locator('.auth-btn-wrapper button.authorize').first().click()
+    await page.locator('.auth-btn-wrapper button.btn-done').first().click()
+    const bloque = page.locator('.opblock-get', { has: page.locator('[data-path="/api/v1/usuarios"]') }).first()
+    await bloque.locator('.opblock-summary').click()
+    await bloque.getByRole('button', { name: 'Try it out' }).click()
+    await bloque.getByRole('button', { name: 'Execute' }).click()
+    await bloque.locator('.live-responses-table .response-col_status', { hasText: '200' }).first().waitFor({ timeout: 15000 })
+    await bloque.screenshot({ path: path.join(SHOTS, '64-swagger-usuarios-con-token.png') })
   })
   await paso('Esquema OpenAPI (JSON)', async () => {
     const r = await fetch(API + '/v3/api-docs')
