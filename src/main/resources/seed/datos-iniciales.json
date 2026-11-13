@@ -1,0 +1,519 @@
+{
+  "categories": [
+    {
+      "id": "mat-construccion",
+      "name": "Mat. Construcción",
+      "icon": "🧱",
+      "description": "Cementos, morteros, áridos y fierros para la obra gruesa."
+    },
+    {
+      "id": "herramientas",
+      "name": "Herramientas",
+      "icon": "🛠️",
+      "description": "Herramientas eléctricas y manuales para maestros y contratistas."
+    },
+    {
+      "id": "gasfiteria",
+      "name": "Gasfitería",
+      "icon": "🔧",
+      "description": "Tuberías, griferías y accesorios para agua y desagües."
+    },
+    {
+      "id": "electricidad",
+      "name": "Electricidad",
+      "icon": "⚡",
+      "description": "Conductores, iluminación y accesorios eléctricos certificados."
+    },
+    {
+      "id": "pinturas",
+      "name": "Pinturas",
+      "icon": "🎨",
+      "description": "Látex, esmaltes y accesorios para terminaciones."
+    }
+  ],
+  "products": [
+    {
+      "id": "MC001",
+      "name": "Cemento Polpaico gris 25 kg",
+      "categoryId": "mat-construccion",
+      "subcategory": "Cementos",
+      "brand": "Polpaico",
+      "price": 5990,
+      "discountPercent": 0,
+      "stock": 80,
+      "criticalStock": 20,
+      "icon": "🧱",
+      "description": "Cemento de alta resistencia para estructuras generales y radieres."
+    },
+    {
+      "id": "MC002",
+      "name": "Cemento Melón blanco 25 kg",
+      "categoryId": "mat-construccion",
+      "subcategory": "Cementos",
+      "brand": "Melón",
+      "price": 7490,
+      "discountPercent": 15,
+      "stock": 10,
+      "criticalStock": 10,
+      "icon": "🏗️",
+      "description": "Cemento blanco ideal para terminaciones arquitectónicas y prefabricados."
+    },
+    {
+      "id": "MC003",
+      "name": "Mortero cola cerámica 25 kg",
+      "categoryId": "mat-construccion",
+      "subcategory": "Morteros",
+      "brand": "Volcán",
+      "price": 5200,
+      "discountPercent": 0,
+      "stock": 50,
+      "criticalStock": 15,
+      "icon": "📦",
+      "description": "Adhesivo en polvo base cementicia para pegado de cerámicos en piso y muro."
+    },
+    {
+      "id": "MC004",
+      "name": "Fierro estriado 8 mm x 12 m",
+      "categoryId": "mat-construccion",
+      "subcategory": "Aceros",
+      "brand": "Cintac",
+      "price": 4990,
+      "discountPercent": 0,
+      "stock": 120,
+      "criticalStock": 30,
+      "icon": "📏",
+      "description": "Barra de acero estriado para armaduras de hormigón, calidad A630-420H."
+    },
+    {
+      "id": "MC005",
+      "name": "Arena fina construcción 25 kg",
+      "categoryId": "mat-construccion",
+      "subcategory": "Áridos",
+      "brand": "Granel",
+      "price": 1800,
+      "discountPercent": 0,
+      "stock": 60,
+      "criticalStock": 20,
+      "icon": "⏳",
+      "description": "Árido seleccionado limpio para estucos, revoques y pegado fino."
+    },
+    {
+      "id": "HE001",
+      "name": "Taladro Percutor 650W",
+      "categoryId": "herramientas",
+      "subcategory": "Eléctricas",
+      "brand": "Bosch",
+      "price": 42990,
+      "discountPercent": 10,
+      "stock": 15,
+      "criticalStock": 4,
+      "icon": "⚙️",
+      "description": "Taladro percutor reversible con mandril de 13 mm para trabajo en concreto y metal."
+    },
+    {
+      "id": "HE002",
+      "name": "Sierra Circular 7-1/4 1400W",
+      "categoryId": "herramientas",
+      "subcategory": "Eléctricas",
+      "brand": "Makita",
+      "price": 68900,
+      "discountPercent": 0,
+      "stock": 8,
+      "criticalStock": 3,
+      "icon": "🪚",
+      "description": "Corte preciso y potente en maderas duras con guía de profundidad ajustable."
+    },
+    {
+      "id": "HE003",
+      "name": "Martillo carpintero 16 oz",
+      "categoryId": "herramientas",
+      "subcategory": "Manuales",
+      "brand": "Stanley",
+      "price": 8990,
+      "discountPercent": 0,
+      "stock": 40,
+      "criticalStock": 10,
+      "icon": "🔨",
+      "description": "Martillo de acero forjado con mango ergonómico antideslizante."
+    },
+    {
+      "id": "HE004",
+      "name": "Set destornilladores 6 piezas",
+      "categoryId": "herramientas",
+      "subcategory": "Manuales",
+      "brand": "Truper",
+      "price": 6990,
+      "discountPercent": 0,
+      "stock": 3,
+      "criticalStock": 5,
+      "icon": "🪛",
+      "description": "Juego de destornilladores planos y phillips con punta magnética."
+    },
+    {
+      "id": "GA001",
+      "name": "Tubo PVC Sanitario 110 mm 3 m",
+      "categoryId": "gasfiteria",
+      "subcategory": "Tuberías",
+      "brand": "Tigre",
+      "price": 12500,
+      "discountPercent": 0,
+      "stock": 35,
+      "criticalStock": 10,
+      "icon": "🔧",
+      "description": "Tubería de PVC para desagües domiciliarios con acople hermético."
+    },
+    {
+      "id": "GA002",
+      "name": "Llave de paso 1/2 pulgada",
+      "categoryId": "gasfiteria",
+      "subcategory": "Griferías",
+      "brand": "Nibsa",
+      "price": 3990,
+      "discountPercent": 0,
+      "stock": 4,
+      "criticalStock": 5,
+      "icon": "🚰",
+      "description": "Llave de paso de bronce con cierre de 1/4 de vuelta."
+    },
+    {
+      "id": "EL001",
+      "name": "Cable Unipolar THHN 2.5 mm Rojo 100 m",
+      "categoryId": "electricidad",
+      "subcategory": "Conductores",
+      "brand": "Nexans",
+      "price": 38900,
+      "discountPercent": 0,
+      "stock": 22,
+      "criticalStock": 5,
+      "icon": "⚡",
+      "description": "Cable de cobre de alta seguridad para instalaciones eléctricas interiores y comerciales."
+    },
+    {
+      "id": "EL002",
+      "name": "Ampolleta LED 12W luz fría",
+      "categoryId": "electricidad",
+      "subcategory": "Iluminación",
+      "brand": "Philips",
+      "price": 2490,
+      "discountPercent": 25,
+      "stock": 150,
+      "criticalStock": 40,
+      "icon": "💡",
+      "description": "Ampolleta LED de bajo consumo, equivalente a 100W, vida útil de 15.000 horas."
+    },
+    {
+      "id": "EL003",
+      "name": "Enchufe doble con tierra",
+      "categoryId": "electricidad",
+      "subcategory": "Accesorios",
+      "brand": "Bticino",
+      "price": 3490,
+      "discountPercent": 0,
+      "stock": 70,
+      "criticalStock": 20,
+      "icon": "🔌",
+      "description": "Enchufe doble 10A con conexión a tierra para embutir."
+    },
+    {
+      "id": "PI001",
+      "name": "Látex interior blanco 1 galón",
+      "categoryId": "pinturas",
+      "subcategory": "Muros",
+      "brand": "Ceresita",
+      "price": 18990,
+      "discountPercent": 20,
+      "stock": 30,
+      "criticalStock": 8,
+      "icon": "🎨",
+      "description": "Pintura látex lavable de alto poder cubriente para muros y cielos interiores."
+    },
+    {
+      "id": "PI002",
+      "name": "Esmalte al agua negro 1 galón",
+      "categoryId": "pinturas",
+      "subcategory": "Esmaltes",
+      "brand": "Sherwin",
+      "price": 21990,
+      "discountPercent": 0,
+      "stock": 18,
+      "criticalStock": 6,
+      "icon": "🖌️",
+      "description": "Esmalte al agua satinado para madera y metal, secado rápido y sin olor fuerte."
+    },
+    {
+      "id": "PI003",
+      "name": "Rodillo profesional 23 cm",
+      "categoryId": "pinturas",
+      "subcategory": "Accesorios",
+      "brand": "Tricolor",
+      "price": 4590,
+      "discountPercent": 0,
+      "stock": 45,
+      "criticalStock": 12,
+      "icon": "🧽",
+      "description": "Rodillo de felpa media para aplicar látex y esmaltes en superficies lisas."
+    }
+  ],
+  "users": [
+    {
+      "run": "111111111",
+      "name": "Eduardo",
+      "lastname": "Contreras",
+      "email": "admin@duoc.cl",
+      "password": "admin123",
+      "role": "Administrador",
+      "region": "Región de Coquimbo",
+      "comuna": "La Serena",
+      "address": "Av. Balmaceda 1020"
+    },
+    {
+      "run": "222222222",
+      "name": "Dario",
+      "lastname": "Sagredo",
+      "email": "vendedor@profesor.duoc.cl",
+      "password": "vende123",
+      "role": "Vendedor",
+      "region": "Región de Coquimbo",
+      "comuna": "Coquimbo",
+      "address": "Calle Videla 505"
+    },
+    {
+      "run": "189998880",
+      "name": "Felipe",
+      "lastname": "Cortés",
+      "email": "contratista@gmail.com",
+      "password": "cliente1",
+      "role": "Cliente",
+      "region": "Región de Coquimbo",
+      "comuna": "La Serena",
+      "address": "Calle Las Lilas 450"
+    },
+    {
+      "run": "123456785",
+      "name": "María",
+      "lastname": "Rojas",
+      "email": "maria.rojas@gmail.com",
+      "password": "maria123",
+      "role": "Cliente",
+      "region": "Región de Valparaíso",
+      "comuna": "Viña del Mar",
+      "address": "Av. Libertad 1234"
+    }
+  ],
+  "orders": [
+    {
+      "number": "20260928-001",
+      "createdAt": "2026-09-28T14:20:00.000Z",
+      "status": "Pagada",
+      "failureReason": null,
+      "userRun": "189998880",
+      "customer": {
+        "name": "Felipe",
+        "lastname": "Cortés",
+        "email": "contratista@gmail.com"
+      },
+      "address": {
+        "street": "Calle Las Lilas 450",
+        "apartment": "",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "notes": "Entregar en la obra, preguntar por Felipe."
+      },
+      "delivery": {
+        "id": "despacho",
+        "label": "Despacho a domicilio / obra",
+        "cost": 0
+      },
+      "paymentMethod": "tarjeta",
+      "coupon": null,
+      "items": [
+        {
+          "productId": "MC001",
+          "name": "Cemento Polpaico gris 25 kg",
+          "icon": "🧱",
+          "categoryId": "mat-construccion",
+          "quantity": 10,
+          "unitPrice": 5990,
+          "subtotal": 59900
+        },
+        {
+          "productId": "MC003",
+          "name": "Mortero cola cerámica 25 kg",
+          "icon": "📦",
+          "categoryId": "mat-construccion",
+          "quantity": 4,
+          "unitPrice": 5200,
+          "subtotal": 20800
+        }
+      ],
+      "totals": {
+        "gross": 80700,
+        "discount": 0,
+        "afterDiscount": 80700,
+        "shipping": 0,
+        "net": 67815,
+        "iva": 12885,
+        "total": 80700
+      }
+    },
+    {
+      "number": "20261002-001",
+      "createdAt": "2026-10-02T16:05:00.000Z",
+      "status": "Pagada",
+      "failureReason": null,
+      "userRun": "123456785",
+      "customer": {
+        "name": "María",
+        "lastname": "Rojas",
+        "email": "maria.rojas@gmail.com"
+      },
+      "address": {
+        "street": "Av. Libertad 1234",
+        "apartment": "Depto 302",
+        "region": "Región de Valparaíso",
+        "comuna": "Viña del Mar",
+        "notes": ""
+      },
+      "delivery": {
+        "id": "retiro",
+        "label": "Retiro en tienda",
+        "cost": 0
+      },
+      "paymentMethod": "transferencia",
+      "coupon": null,
+      "items": [
+        {
+          "productId": "HE001",
+          "name": "Taladro Percutor 650W",
+          "icon": "⚙️",
+          "categoryId": "herramientas",
+          "quantity": 1,
+          "unitPrice": 38691,
+          "subtotal": 38691
+        },
+        {
+          "productId": "EL002",
+          "name": "Ampolleta LED 12W luz fría",
+          "icon": "💡",
+          "categoryId": "electricidad",
+          "quantity": 6,
+          "unitPrice": 1868,
+          "subtotal": 11208
+        }
+      ],
+      "totals": {
+        "gross": 49899,
+        "discount": 0,
+        "afterDiscount": 49899,
+        "shipping": 0,
+        "net": 41932,
+        "iva": 7967,
+        "total": 49899
+      }
+    },
+    {
+      "number": "20261008-001",
+      "createdAt": "2026-10-08T11:40:00.000Z",
+      "status": "Pagada",
+      "failureReason": null,
+      "userRun": "189998880",
+      "customer": {
+        "name": "Felipe",
+        "lastname": "Cortés",
+        "email": "contratista@gmail.com"
+      },
+      "address": {
+        "street": "Calle Las Lilas 450",
+        "apartment": "",
+        "region": "Región de Coquimbo",
+        "comuna": "La Serena",
+        "notes": ""
+      },
+      "delivery": {
+        "id": "despacho",
+        "label": "Despacho a domicilio / obra",
+        "cost": 0
+      },
+      "paymentMethod": "tarjeta",
+      "coupon": {
+        "code": "CONTRATISTA10",
+        "percent": 10
+      },
+      "items": [
+        {
+          "productId": "PI001",
+          "name": "Látex interior blanco 1 galón",
+          "icon": "🎨",
+          "categoryId": "pinturas",
+          "quantity": 3,
+          "unitPrice": 15192,
+          "subtotal": 45576
+        },
+        {
+          "productId": "PI003",
+          "name": "Rodillo profesional 23 cm",
+          "icon": "🧽",
+          "categoryId": "pinturas",
+          "quantity": 3,
+          "unitPrice": 4590,
+          "subtotal": 13770
+        }
+      ],
+      "totals": {
+        "gross": 59346,
+        "discount": 5935,
+        "afterDiscount": 53411,
+        "shipping": 0,
+        "net": 44883,
+        "iva": 8528,
+        "total": 53411
+      }
+    },
+    {
+      "number": "20261012-001",
+      "createdAt": "2026-10-12T09:15:00.000Z",
+      "status": "Rechazada",
+      "failureReason": "Pago rechazado por el emisor (simulación).",
+      "userRun": null,
+      "customer": {
+        "name": "Pedro",
+        "lastname": "Soto",
+        "email": "pedro.soto@gmail.com"
+      },
+      "address": {
+        "street": "Av. Providencia 2020, Edificio Norte",
+        "apartment": "Depto 603",
+        "region": "Región Metropolitana de Santiago",
+        "comuna": "Providencia",
+        "notes": "Si no hay nadie, dejar con el conserje."
+      },
+      "delivery": {
+        "id": "despacho",
+        "label": "Despacho a domicilio / obra",
+        "cost": 0
+      },
+      "paymentMethod": "tarjeta-rechazada",
+      "coupon": null,
+      "items": [
+        {
+          "productId": "GA001",
+          "name": "Tubo PVC Sanitario 110 mm 3 m",
+          "icon": "🔧",
+          "categoryId": "gasfiteria",
+          "quantity": 5,
+          "unitPrice": 12500,
+          "subtotal": 62500
+        }
+      ],
+      "totals": {
+        "gross": 62500,
+        "discount": 0,
+        "afterDiscount": 62500,
+        "shipping": 0,
+        "net": 52521,
+        "iva": 9979,
+        "total": 62500
+      }
+    }
+  ]
+}
