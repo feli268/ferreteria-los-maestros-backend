@@ -303,6 +303,7 @@ console.log('\n== Administrador ==')
     await foto(page, '27-admin-producto-editado')
   })
   await paso('Un producto con ventas no se puede eliminar (409)', async () => {
+    await page.goto(FRONT + '/admin/productos')
     await page.getByRole('button', { name: 'Eliminar Rodillo profesional 23 cm' }).click()
     await page.getByRole('button', { name: 'Sí, eliminar' }).click()
     await ver(page, /ventas registradas/)
