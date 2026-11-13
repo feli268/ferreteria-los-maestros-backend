@@ -22,6 +22,37 @@ jobs:
       - name: mvn verify
         run: mvn -B verify
 
+      # Deja en el registro de la ejecución un resumen legible: pruebas por clase y cobertura de JaCoCo.
+      - name: Resumen de pruebas y cobertura
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import csv, glob, xml.etree.ElementTree as ET
+          print('== PRUEBAS POR CLASE (surefire) ==')
+          total = fallos = 0
+          for f in sorted(glob.glob('target/surefire-reports/TEST-*.xml')):
+              r = ET.parse(f).getroot()
+              t, fl = int(r.get('tests')), int(r.get('failures')) + int(r.get('errors'))
+              total += t; fallos += fl
+              print(f"{r.get('name').split('.')[-1]:<28} pruebas={t:<3} fallos={fl}")
+          print(f"TOTAL pruebas={total} fallos={fallos}")
+          print('== COBERTURA JACOCO ==')
+          tot = {'INSTRUCTION': [0, 0], 'BRANCH': [0, 0], 'LINE': [0, 0], 'METHOD': [0, 0]}
+          paq = {}
+          with open('target/site/jacoco/jacoco.csv', newline='') as fh:
+              for row in csv.DictReader(fh):
+                  for k in tot:
+                      m, c = int(row[k + '_MISSED']), int(row[k + '_COVERED'])
+                      tot[k][0] += m; tot[k][1] += c
+                  p = row['PACKAGE'].replace('cl.duoc.ferreteria.', '').replace('cl.duoc.ferreteria', '(raíz)')
+                  a = paq.setdefault(p, [0, 0]); a[0] += int(row['LINE_MISSED']); a[1] += int(row['LINE_COVERED'])
+          for k, (m, c) in tot.items():
+              print(f"{k:<12} cubiertas={c:<5} total={m + c:<5} {100 * c / (m + c):.1f}%")
+          print('-- líneas por paquete --')
+          for p, (m, c) in sorted(paq.items()):
+              print(f"{p:<14} {c}/{m + c} líneas ({100 * c / (m + c):.1f}%)")
+          PY
+
       - name: Guardar informes de pruebas y cobertura
         if: always()
         uses: actions/upload-artifact@v4
