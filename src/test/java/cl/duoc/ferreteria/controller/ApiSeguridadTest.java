@@ -114,7 +114,7 @@ class ApiSeguridadTest {
     @Test
     void elRegistroPublicoCreaUnClienteQuePuedeIniciarSesion() throws Exception {
         String cuerpo = json.writeValueAsString(Map.of(
-                "run", "123456785", "name", "Rosa", "lastname", "Díaz", "email", "rosa@gmail.com", "password", "rosa123",
+                "run", "150000009", "name", "Rosa", "lastname", "Díaz", "email", "rosa@gmail.com", "password", "rosa123",
                 "passwordConfirm", "rosa123", "region", "Región de Coquimbo", "comuna", "Ovalle", "address", "Calle 9"));
         mvc.perform(post("/api/v1/auth/registro").contentType(MediaType.APPLICATION_JSON).content(cuerpo))
                 .andExpect(status().isCreated())
@@ -145,8 +145,10 @@ class ApiSeguridadTest {
     }
 
     @Test
-    void lasRutasInexistentesDan404() throws Exception {
-        mvc.perform(get("/api/v1/nada")).andExpect(status().isNotFound());
+    void lasRutasInexistentesDan404ConSesionYPidenLoginSinSesion() throws Exception {
+        mvc.perform(get("/api/v1/nada").header("Authorization", admin())).andExpect(status().isNotFound());
+        // Sin token Spring Security responde antes de buscar la ruta: 401.
+        mvc.perform(get("/api/v1/nada")).andExpect(status().isUnauthorized());
     }
 
     // ------------------------------------------------------------------ roles

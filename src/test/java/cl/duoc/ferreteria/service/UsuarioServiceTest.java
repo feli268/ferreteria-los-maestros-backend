@@ -43,11 +43,11 @@ class UsuarioServiceTest {
 
     @Test
     void registroPublicoSiempreCreaUnClienteConContrasenaCifrada() {
-        UsuarioDto creado = servicio.registrar(nuevo("123456785", "luis@gmail.com", "Administrador"));
+        UsuarioDto creado = servicio.registrar(nuevo("150000009", "luis@gmail.com", "Administrador"));
 
         assertEquals("Cliente", creado.role());
-        assertEquals("123456785", creado.run());
-        String guardada = usuarios.findById("123456785").orElseThrow().getPassword();
+        assertEquals("150000009", creado.run());
+        String guardada = usuarios.findById("150000009").orElseThrow().getPassword();
         assertNotEquals("clave1", guardada);
         assertTrue(guardada.startsWith("$2"), "debe ser un hash BCrypt");
     }
@@ -63,7 +63,7 @@ class UsuarioServiceTest {
     @Test
     void noPermiteCorreosNiRunRepetidos() {
         ApiException correo = assertThrows(ApiException.class,
-                () -> servicio.registrar(nuevo("123456785", "admin@duoc.cl", null)));
+                () -> servicio.registrar(nuevo("150000009", "admin@duoc.cl", null)));
         assertEquals(409, correo.getStatus().value());
         assertTrue(correo.getErrores().containsKey("email"));
 
@@ -75,14 +75,14 @@ class UsuarioServiceTest {
 
     @Test
     void elAdministradorPuedeCrearUnVendedor() {
-        UsuarioDto creado = servicio.crear(nuevo("123456785", "vende@gmail.com", "Vendedor"));
+        UsuarioDto creado = servicio.crear(nuevo("150000009", "vende@gmail.com", "Vendedor"));
         assertEquals("Vendedor", creado.role());
     }
 
     @Test
     void crearConRolInvalidoSeRechaza() {
         ApiException ex = assertThrows(ApiException.class,
-                () -> servicio.crear(nuevo("123456785", "x@gmail.com", "Gerente")));
+                () -> servicio.crear(nuevo("150000009", "x@gmail.com", "Gerente")));
         assertTrue(ex.getErrores().containsKey("role"));
     }
 
