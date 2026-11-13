@@ -1,0 +1,9 @@
+{
+  "name": "ferreteria-e2e-evidencias",
+  "private": true,
+  "type": "module",
+  "description": "Recorrido con navegador real que genera los pantallazos y registros de evidencia (ver .github/workflows/e2e.yml).",
+  "dependencies": {
+    "playwright": "1.48.2"
+  }
+}

@@ -1,0 +1,117 @@
+name: Evidencias (frontend + backend + MySQL)
+
+# Levanta MySQL, el backend (Spring Boot) y el frontend (React) y recorre el sistema con un navegador real
+# para sacar los pantallazos del manual y del documento de APIs e integración.
+# Se ejecuta a mano (Actions → Evidencias → Run workflow) o al cambiar la carpeta e2e.
+on:
+  workflow_dispatch:
+    inputs:
+      frontend_ref:
+        description: Rama del repositorio del frontend que se probará
+        default: feature/integracion-backend
+  push:
+    paths:
+      - 'e2e/**'
+      - '.github/workflows/e2e.yml'
+
+jobs:
+  evidencias:
+    name: Recorrido completo con navegador
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: ferreteria
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    env:
+      FRONT_REF: ${{ github.event.inputs.frontend_ref || 'feature/integracion-backend' }}
+    steps:
+      - name: Backend (este repositorio)
+        uses: actions/checkout@v4
+
+      - name: Frontend (repositorio público de React)
+        uses: actions/checkout@v4
+        with:
+          repository: feli268/ferreteria-los-maestros-react
+          ref: ${{ env.FRONT_REF }}
+          path: frontend
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Compilar el backend
+        run: mvn -B -q -DskipTests package
+
+      - name: Levantar el backend contra MySQL
+        env:
+          DB_URL: jdbc:mysql://127.0.0.1:3306/ferreteria?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+          DB_USER: root
+          DB_PASSWORD: root
+        run: |
+          mkdir -p evidencias
+          nohup java -jar target/ferreteria-backend-1.0.0.jar > evidencias/backend.log 2>&1 &
+          echo $! > backend.pid
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:8080/api/v1/categorias > /dev/null; then echo "Backend listo"; exit 0; fi
+            sleep 2
+          done
+          echo "El backend no arrancó"; tail -50 evidencias/backend.log; exit 1
+
+      - name: Compilar y servir el frontend
+        working-directory: frontend
+        env:
+          VITE_API_URL: http://localhost:8080
+        run: |
+          npm ci
+          npm run build
+          nohup npx vite preview --port 5173 --strictPort > ../evidencias/frontend.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:5173/ > /dev/null; then echo "Frontend listo"; exit 0; fi
+            sleep 1
+          done
+          echo "El frontend no arrancó"; exit 1
+
+      - name: Instalar Playwright
+        working-directory: e2e
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Recorrer el sistema y sacar los pantallazos
+        working-directory: e2e
+        env:
+          FRONT_URL: http://localhost:5173
+          API_URL: http://localhost:8080
+          OUT_DIR: ${{ github.workspace }}/evidencias
+        run: |
+          export BACKEND_PID=$(cat ../backend.pid)
+          node capturas.mjs
+
+      - name: Consultar la base de datos MySQL
+        if: always()
+        run: |
+          ID=$(docker ps -q --filter ancestor=mysql:8.0 | head -n1)
+          docker exec -i "$ID" mysql -uroot -proot --default-character-set=utf8mb4 -t ferreteria < e2e/consultas.sql > evidencias/mysql.txt 2>&1 || true
+          cat evidencias/mysql.txt | head -120
+
+      - name: Guardar las evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias
+          path: evidencias
+          retention-days: 30
