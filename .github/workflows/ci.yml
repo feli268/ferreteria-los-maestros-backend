@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write   # para publicar el jar en la rama "jar-windows"
+
 jobs:
   pruebas:
     name: Compilar y probar el backend
@@ -49,6 +52,22 @@ jobs:
           name: backend-jar
           path: target/ferreteria-backend-1.0.0.jar
           if-no-files-found: error
+
+      # Además del artefacto, el jar se deja en la rama "jar-windows" (se reemplaza en cada ejecución sobre main)
+      # para poder bajarlo con git y armar el paquete de Windows, que solo necesita Java.
+      - name: Publicar el jar en la rama "jar-windows"
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir "$RUNNER_TEMP/jar"
+          cp target/ferreteria-backend-1.0.0.jar "$RUNNER_TEMP/jar/"
+          cd "$RUNNER_TEMP/jar"
+          git init -q -b jar-windows
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "jar compilado del commit ${{ github.sha }}"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -q --force origin jar-windows
 
       # Deja en el registro de la ejecución un resumen legible: pruebas por clase y cobertura de JaCoCo.
       - name: Resumen de pruebas y cobertura
