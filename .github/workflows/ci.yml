@@ -22,6 +22,34 @@ jobs:
       - name: mvn verify
         run: mvn -B verify
 
+      # Enciende el .jar recién compilado con la base H2 (la misma forma en que se usa en Windows,
+      # sin MySQL) y comprueba catálogo, tildes, inicio de sesión y una ruta protegida.
+      - name: Probar el jar con la base H2
+        run: |
+          JAR=target/ferreteria-backend-1.0.0.jar
+          test -f "$JAR"
+          java -Dfile.encoding=UTF-8 -jar "$JAR" --spring.profiles.active=h2 > target/jar-h2.log 2>&1 &
+          PID=$!
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://localhost:8080/api/v1/categorias && break
+            sleep 2
+          done
+          curl -sf http://localhost:8080/api/v1/productos | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d), 'productos'); assert len(d) == 17"
+          LOGIN=$(curl -sf -X POST http://localhost:8080/api/v1/auth/login -H 'Content-Type: application/json' -d '{"email":"admin@duoc.cl","password":"admin123"}')
+          echo "$LOGIN" | grep -q 'Región de Coquimbo'
+          TOKEN=$(echo "$LOGIN" | python3 -c "import sys,json; print(json.load(sys.stdin)['token'])")
+          curl -sf http://localhost:8080/api/v1/usuarios -H "Authorization: Bearer $TOKEN" | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d), 'usuarios'); assert len(d) == 4"
+          CODIGO=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/v1/usuarios)
+          test "$CODIGO" = "401"
+          kill $PID
+
+      - name: Guardar el jar ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-jar
+          path: target/ferreteria-backend-1.0.0.jar
+          if-no-files-found: error
+
       # Deja en el registro de la ejecución un resumen legible: pruebas por clase y cobertura de JaCoCo.
       - name: Resumen de pruebas y cobertura
         if: always()
