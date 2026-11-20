@@ -33,8 +33,9 @@ jobs:
           test -f "$JAR"
           java -Dfile.encoding=UTF-8 -jar "$JAR" --spring.profiles.active=h2 > target/jar-h2.log 2>&1 &
           PID=$!
+          # Se espera a que termine la carga de datos de ejemplo (el servidor responde un instante antes).
           for i in $(seq 1 60); do
-            curl -sf -o /dev/null http://localhost:8080/api/v1/categorias && break
+            curl -sf http://localhost:8080/api/v1/productos 2>/dev/null | grep -q 'MC001' && break
             sleep 2
           done
           curl -sf http://localhost:8080/api/v1/productos | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d), 'productos'); assert len(d) == 17"
