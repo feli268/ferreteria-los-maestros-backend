@@ -112,6 +112,42 @@ class ApiSeguridadTest {
     }
 
     @Test
+    void renovarEntregaUnTokenNuevoQueSirveParaSeguirUsandoLaApi() throws Exception {
+        String respuesta = mvc.perform(post("/api/v1/auth/renovar").header("Authorization", cliente()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.token").isNotEmpty())
+                .andExpect(jsonPath("$.tokenType").value("Bearer"))
+                .andExpect(jsonPath("$.expiresIn").value(28800))
+                .andExpect(jsonPath("$.user.email").value("contratista@gmail.com"))
+                .andExpect(jsonPath("$.user.role").value("Cliente"))
+                .andExpect(jsonPath("$.user.password").doesNotExist())
+                .andReturn().getResponse().getContentAsString();
+        String nuevo = "Bearer " + JsonPath.read(respuesta, "$.token");
+        mvc.perform(get("/api/v1/auth/me").header("Authorization", nuevo))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("contratista@gmail.com"));
+    }
+
+    @Test
+    void renovarSinTokenOConUnTokenFalsoDa401() throws Exception {
+        mvc.perform(post("/api/v1/auth/renovar"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.message").value("Debes iniciar sesión para usar este recurso."));
+        mvc.perform(post("/api/v1/auth/renovar").header("Authorization", "Bearer token.falso.123"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void renovarConservaElRolDelUsuario() throws Exception {
+        mvc.perform(post("/api/v1/auth/renovar").header("Authorization", admin()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.user.role").value("Administrador"));
+        mvc.perform(post("/api/v1/auth/renovar").header("Authorization", vendedor()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.user.role").value("Vendedor"));
+    }
+
+    @Test
     void elRegistroPublicoCreaUnClienteQuePuedeIniciarSesion() throws Exception {
         String cuerpo = json.writeValueAsString(Map.of(
                 "run", "150000009", "name", "Rosa", "lastname", "Díaz", "email", "rosa@gmail.com", "password", "rosa123",

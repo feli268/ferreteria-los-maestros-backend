@@ -91,6 +91,7 @@ Cupones: `CONTRATISTA10` y `MAESTRO10` (10 %). Despacho gratis desde $50.000.
 | Método | Ruta | Acceso | Descripción |
 |---|---|---|---|
 | POST | `/auth/login` | Público | Inicia sesión y devuelve el token JWT |
+| POST | `/auth/renovar` | Con sesión | Entrega un token nuevo a partir de uno vigente (renovación de la sesión) |
 | POST | `/auth/registro` | Público | Registra un cliente |
 | GET / PUT | `/auth/me` | Con sesión | Ver / editar el perfil propio |
 | GET | `/categorias`, `/categorias/{id}` | Público | Listar / detalle |

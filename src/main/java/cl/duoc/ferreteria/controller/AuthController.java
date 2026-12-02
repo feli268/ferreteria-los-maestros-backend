@@ -38,6 +38,14 @@ public class AuthController {
         return auth.login(req);
     }
 
+    @PostMapping("/renovar")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Renovar el token",
+            description = "Con un token vigente entrega uno nuevo, con la expiración reiniciada y el rol actual del usuario. Un token vencido o inválido responde 401.")
+    public AuthResponse renovar() {
+        return auth.renovar(UsuarioActual.email());
+    }
+
     @PostMapping("/registro")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Registrar un cliente", description = "Crea una cuenta con rol Cliente (aunque se envíe otro rol).")

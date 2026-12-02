@@ -13,7 +13,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Inicio de sesión: valida las credenciales y entrega un token JWT. */
+/** Inicio de sesión y renovación: valida las credenciales y entrega (o renueva) un token JWT. */
 @Service
 public class AuthService {
 
@@ -38,6 +38,22 @@ public class AuthService {
                 .filter(u -> encoder.matches(req.password(), u.getPassword()))
                 .orElseThrow(() -> ApiException.noAutenticado("Correo o contraseña incorrectos."));
 
+        return respuesta(usuario);
+    }
+
+    /**
+     * Renueva la sesión: el filtro JWT ya comprobó que el token actual es válido y vigente,
+     * así que aquí solo se entrega uno nuevo con la expiración reiniciada y el rol actual
+     * del usuario en la base de datos. Un token vencido o inválido nunca llega hasta aquí (401).
+     */
+    @Transactional(readOnly = true)
+    public AuthResponse renovar(String email) {
+        Usuario usuario = usuarios.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> ApiException.noAutenticado("Tu sesión ya no es válida. Inicia sesión nuevamente."));
+        return respuesta(usuario);
+    }
+
+    private AuthResponse respuesta(Usuario usuario) {
         return new AuthResponse(jwt.generar(usuario), "Bearer", jwt.getExpiracionSegundos(), Mapeador.aDto(usuario));
     }
 }
